@@ -3,7 +3,7 @@
 * A production README (NB: check out the sample production README - Accessing this on GitHub? Use this link.
 * Hosting on Heroku
 -----
-### Feature 1
+#### Feature 1
 * Ask Questions
 ## Feature 2
 * Answer Questions

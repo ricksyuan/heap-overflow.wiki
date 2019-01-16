@@ -42,6 +42,7 @@
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, indexed              |
 | `question_id`     | integer   | not null, indexed, foreign key |
+| `vote_value`      | integer   | not null                       |
 
 + `user_id` references `users`
 + `question_id` references `questions`
@@ -53,7 +54,8 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, indexed              |
-| `answer_id`     | integer   | not null, indexed, foreign key |
+| `answer_id`       | integer   | not null, indexed, foreign key |
+| `vote_value`      | integer   | not null                       |
 
 + `user_id` references `users`
 + `answer_id` references `answers`

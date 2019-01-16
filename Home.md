@@ -1,4 +1,4 @@
-Welcome to the heap-overflow wiki!
+Welcome to the Heap Overflow wiki!
 
 # Heap Overflow Design Documents
 

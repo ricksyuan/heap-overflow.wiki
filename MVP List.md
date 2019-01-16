@@ -1,6 +1,6 @@
 # Core Features
 #### Ask Questions
-* Allow user to ask question featuring a title, body
+* Allow user to ask question featuring a title, body, and tags
 * Allow user to edit question once written
 * Allow user to delete question if no answers have been added
 #### Answer Questions

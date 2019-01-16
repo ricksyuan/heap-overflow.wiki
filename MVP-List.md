@@ -3,9 +3,13 @@
 * A production README (NB: check out the sample production README - Accessing this on GitHub? Use this link.
 * Hosting on Heroku
 -----
+## Feature 1
 * Ask Questions
+## Feature 2
 * Answer Questions
+## Feature 3
 * Search for Questions
+## Feature 4
 * Upvote / Downvote Answer
 * **Bonus**: Question Categories
 * **Bonus**: Comment on Questions / Answers

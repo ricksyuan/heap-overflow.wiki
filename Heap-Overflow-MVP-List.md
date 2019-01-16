@@ -1,4 +1,3 @@
-#### Stack Overflow MVP List
 * Ask Questions
 * Answer Questions
 * Search for Questions

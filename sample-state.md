@@ -1,52 +1,155 @@
 # Sample State
 
+State for page showing a question and associated answers, comments, tags, and votes.
+
 ```js
 {
   entities: {
-    chirps: {
-      1: {
-        id: 1,
-        body: "bluebirds like blueberries",
-        authorId: 11,
-        likerIds: [11, 25]
+    question: {
+        id: 101,
+        views: 994558,
+        askerId: 1,
+        title: "What does \"use strict\" do in JavaScript, and what is the reasoning behind it?",
+        body: "Recently, I ran some of my JavaScript code through Crockford's JSLint, and it gave the following error: Problem at line 1 character 1: Missing \"use strict\" statement. Doing some searching, I realized that some people add \"use strict\"; into their JavaScript code. Once I added the statement, the error stopped appearing. Unfortunately, Google did not reveal much of the history behind this string statement. Certainly it must have something to do with how the JavaScript is interpreted by the browser, but I have no idea what the effect would be. So what is \"use strict\"; all about, what does it imply, and is it still relevant? Do any of the current browsers respond to the \"use strict\"; string or is it for future use?",
+        createdAt: "Aug 26 '09 at 16:10",
+        updatedAt: "Jan 23 '17 at 1:30"
+    },
+    answers: {
+      11: {
+        id: 11,      
+        answerer_id: 2,
+        question_id: 101,
+        body: "Strict Mode is a new feature in ECMAScript 5 that allows you to place a program, or a function, in a \"strict\" operating context. This strict context prevents certain actions from being taken and throws more exceptions.",
+        created_at: "Aug 26 '09 at 16:15",
+        updated_at: "Oct 2 '18 at 0:38"        
       },
-      2: {
-        id: 2,
-        body: "bluebirds also like blue potatoes",
-        authorId: 25,
-        likerIds: []
-      },
-      3: {
-        id: 3,
-        body: "bluebirds are more like fruit",
-        authorId: 11,
-        likerIds: [25]
+      12: {
+        id: 12,      
+        answerer_id: 3,
+        question_id: 101,
+        body: "If you use a browser released in the last year or so then it most likely supports JavaScript Strict mode. Only older browsers around before ECMAScript 5 became the current standard don't support it. The quotes around the command make sure that the code will still work in older browsers as well (although the things that generate a syntax error in strict mode will generally just cause the script to malfunction in some hard to detect way in those older browsers).",
+        created_at: "Aug 26 '09 at 16:15",
+        updated_at: "Oct 2 '18 at 0:38"        
       }
     },
     users: {
-      11: {
-        id: 11,
-        username: "blue_macaw",
-        authoredChirpIds: [1, 3],
-        likedChirpIds: [1],
+      1: {
+        id: 1,
+        username: "curiousgeorge"
+        email: "questionasker@example.com",
+        reputation: 100                 
+      },
+      2: {
+        id: 2,
+        username: "gandalf"
+        email: "foolishwizard@example.com",
+        reputation: 3000                      
         
       },
-      25: {
-        id: 25,
-        username: "blue_toucan",
-        authoredChirpIds: [2],
-        likedChirpIds: [1, 3],
-        imgUrl: "https://cdn.pixabay.com/photo/2015/10/01/16/43/toucan-967334_960_720.jpg"
+      3: {
+        id: 3,
+        username: "hal9000",
+        email: "justcallmehal@example.com,
+        reputation: 1850        
+      },
+      4: {
+        id: 3,
+        username: "codecranker",
+        email: "crankycode@example.com,
+        reputation: 1850        
+      },
+    },
+    comments: {
+      1: {
+        id: 1,
+        commentable_id: 101,
+        commentable_type: "QUESTION",
+        commenter_id: 2,
+        body: "I have this question, too!",
+        updated_at: "Mar 4 '10 at 21:54"
+      },
+      2: {
+        id: 2,
+        commentable_id: 11,
+        commentable_type: "ANSWER",
+        commenter_id: 3,
+        body: "Changing the default after so many years ? Too late for that : it would break so many existing sites/scripts/applications... The only possible thing is to help make things better, for the future.",
+        updated_at: "Mar 4 '10 at 21:54"
+      }
+    },
+    votes: {
+      1: {
+        id: 1,
+        votable_id: 101,
+        votable_type: "QUESTION",
+        voter_id: 1,
+        vote_type: "UP",
+      },
+      2: {
+        id: 1,
+        votable_id: "11",
+        votable_type: "ANSWER",
+        voter_id: 4,
+        vote_type: "DOWN",
+      }
+    }
+    taggings: {
+      1: {
+        id: 1,
+        tag_id: 10,
+        question_id: 101
+      },
+      2: {
+        id: 2,
+        tag_id: 20,
+        question_id: 101
+      },
+      3: {
+        id: 3,
+        tag_id: 30,
+        question_id: 101
+      },
+      4: {
+        id: 4,
+        tag_id: 40,
+        question_id: 101
+      },
+      5: {
+        id: 5,
+        tag_id: 50,
+        question_id: 101
+      },
+    },
+    tags: {
+      10: {
+        id: 10,
+        name: "javascript"
+      },
+      20: {
+        id: 20,
+        name: "syntax"
+      },
+      30: {
+        id: 30,
+        name: "jslint",      
+      },
+      40: {
+        id: 40,
+        name: "use-strict"
       }
     }
   },
   ui: {
-    loading: true/false
+    loading: true
   },
   errors: {
     login: ["Incorrect username/password combination"],
-    chirpForm: ["Chirp body cannot be blank"],
+    blankQuestionTitle: ["Question title cannot be blank"],
+    blankQuestionBody: ["Question title cannot be blank"],
+    blankAnswerBody: ["Answer body cannot be blank"],
+    blankCommentBody: ["Comment body cannot be blank"],
+    onlyOneVote: ["Can only vote once per question, answer, or comment"]
   },
-  session: { currentUserId: 25 }
+  session: { currentUserId: 4 }
 }
 ```

@@ -19,6 +19,7 @@ State for page showing a question and associated answers, comments, tags, and vo
         id: 11,      
         answerer_id: 2,
         question_id: 101,
+        accepted: true,
         body: "Strict Mode is a new feature in ECMAScript 5 that allows you to place a program, or a function, in a \"strict\" operating context. This strict context prevents certain actions from being taken and throws more exceptions.",
         created_at: "Aug 26 '09 at 16:15",
         updated_at: "Oct 2 '18 at 0:38"        
@@ -27,6 +28,7 @@ State for page showing a question and associated answers, comments, tags, and vo
         id: 12,      
         answerer_id: 3,
         question_id: 101,
+        accepted: false,
         body: "If you use a browser released in the last year or so then it most likely supports JavaScript Strict mode. Only older browsers around before ECMAScript 5 became the current standard don't support it. The quotes around the command make sure that the code will still work in older browsers as well (although the things that generate a syntax error in strict mode will generally just cause the script to malfunction in some hard to detect way in those older browsers).",
         created_at: "Aug 26 '09 at 16:15",
         updated_at: "Oct 2 '18 at 0:38"        

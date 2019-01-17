@@ -7,6 +7,9 @@
 | `email`           | string    | not null, indexed, unique |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
+| `reputation`      | integer   | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
 
 + index on `email, unique: true`
 + index on `session_token, unique: true`
@@ -17,78 +20,97 @@
 | `id`                 | integer   | not null, primary key          |
 | `title`              | string    | not null                       |
 | `body`               | string    | not null                       |
-| `user_id`            | integer   | not null, indexed              |
+| `views`              | integer   | not null                       |
+| `asker_id`           | integer   | not null, indexed              |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
 
-+ `user_id` references `users`
-+ index on `user_id`
++ `asker_id` references `users`
++ index on `asker_id`
++ belongs to `asker`
++ has many `votes`
++ has many `answers`
++ has many `answerers` through `answers`
++ has many `comments` as `commentable`
++ has many `taggings`
++ has many `tags` through `taggings`
   
 ## `answers`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `body`            | integer   | not null                       |
-| `user_id`         | integer   | not null, indexed, foreign key |
+| `answerer_id`     | integer   | not null, indexed, foreign key |
 | `question_id`     | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
-+ `user_id` references `users`
++ `answerer_id` references `users`
 + `question_id` references `questions`
-+ index on `:user_id`
-+ index on `:question_id`
++ index on `user_id`
++ index on `question_id`
++ belongs to `answerer`
++ belongs to `question`
++ has many `comments` as `commentable`
+
 
 ## `votes`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `user_id`         | integer   | not null, indexed              |
-| `question_id`     | integer   | not null, indexed, foreign key |
-| `answer_id`       | integer   | not null, indexed, foreign key |
-| `comment_id`      | integer   | not null, indexed, foreign key |
-| `type`            | string    | not null                       |
+| `votable_id`      | integer   | not null, indexed              |
+| `votable_type`    | string    | not null, indexed              |
+| `voter_id`        | integer   | not null, indexed, foreign_key |
+| `vote_type`       | string    | not null                       |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
-+ `user_id` references `users`
-+ `question_id` references `questions`
-+ `answer_id` references `answers`
-+ `comment_id` references `comments`
-+ index on `:user_id`
-+ index on `:question_id`
-+ index on `:answer_id`
-+ index on `:comment_id`
-+ Only one of question, answer, comment should have a non-null value
-+ `type` should take either UP or DOWN as values.
++ `voter_id` references `users`
++ `votable` polymorphic association allows `votes` for `questions`, `answers`, and `comments`
++ `vote_type` takes either "UP" or "DOWN" as values
++ index on `:voter_id`
++ index on `:votable_id`
 
 ## `tags`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `name`            | string    | not null, indexed              |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ has many `taggings`
++ has many `questions` through `taggings`
 
 ## `taggings`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `tag_id`          | integer   | not null, indexed              |
-| `question_id`     | integer   | not null, indexed              |
+| `tag_id`          | integer   | not null, indexed, foreign key |
+| `question_id`     | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
 + `tag_id` references `tags`
 + `question_id` references `questions`
 + index on `:tag_id`
 + index on `:question_id`
++ belongs to `tag`
++ belongs to `question`
 
 ## `comments`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `body`            | string    | not null                       |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `question_id`     | integer   | not null, indexed, foreign key |
-| `answer_id`       | integer   | not null, indexed, foreign key |
+| column name         | data type | details                        |
+|:--------------------|:---------:|:-------------------------------|
+| `id`                | integer   | not null, primary key          |
+| `body`              | string    | not null                       |
+| `commentable_id`    | integer   | not null, indexed              |
+| `commentable_type`  | string    | not null, indexed              |
+| `commenter_id`      | integer   | not null, indexed, foreign key |
+| `created_at`        | datetime  | not null                       |
+| `updated_at`        | datetime  | not null                       |
 
-+ `user_id` references `users`
-+ `question_id` references `questions`
-+ `answer_id` references `answers`
-+ index on `:user_id`
-+ index on `:question_id`
-+ index on `:answer_id`
-
++ `commenter_id` references `users`
++ index on `:commenter_id`
++ `commentable` polymorphic association allows `comments` for `questions` and `answers`
 
 

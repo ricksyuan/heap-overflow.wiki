@@ -51,8 +51,8 @@
 | `answerer_id`     | integer   | not null, indexed, foreign key |
 | `updator_id`      | integer   | not null, indexed, foreign key |
 | `question_id`     | integer   | not null, indexed, foreign key |
-| `body`            | integer   | not null                       |
 | `accepted`        | boolean   | not null                       |
+| `body`            | integer   | not null                       |
 | `answered_at`     | datetime  | not null                       |
 | `updator_at`      | datetime  | not null                       |
 
@@ -130,13 +130,13 @@
 + index on `commenter_id`
 + `commentable` polymorphic association allows `comments` for `questions` and `answers`
 
+
 ## `badges`
 | column name         | data type | details                        |
 |:--------------------|:---------:|:-------------------------------|
 | `id`                | integer   | not null, primary key          |
 | `user_id`           | integer   | not null, indexed, foreign key |
 | `badge_type`        | string    | not null                       |
-
 
 + `user_id` references `users`
 + index on `user_id`

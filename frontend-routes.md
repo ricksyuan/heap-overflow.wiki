@@ -8,22 +8,21 @@ Our components are organized as follows:
 
 The following routes, defined in `App`, will render components between `NavBar` and `Footer`.
 
-+ `/`
-  + `Splash`
-+ `/login`
-  + `SessionForm`
-+ `/signup`
-  + `SessionForm`
-+ `/feed`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/users/:userId`
-  + `ProfileComponent`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/chirps/new`
-  + `ChirpForm`
-+ `/chirps/:chirpId`
-  + `ChirpShow`
-+ `/chirps/:chirpId/edit`
-  + `ChirpForm`
+### Questions
++ `/` top questions
++ `/questions` All questions
++ `/questions/ask` Ask (create) a question
++ `/questions/:id/title` Show question
++ `/questions/:id/edit` Edit a question
+
+### Answers
++ `/post/:id` (edit answer)
+
+### User
++ `/users` (user index) Allow user search
++ `/users/login` (new session) User login
++ `/users/signup` (new user) User signup
++ `/users/:id/username` (show user) Display profile
+
+### Tags
++ `/tags` List tags

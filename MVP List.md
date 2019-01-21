@@ -9,7 +9,7 @@
 #### Search for Questions
 * Search for questions based off title or tag
 #### Upvote / Downvote Answer
-* Allow user to place an up or downvote on questions, answers, and comments
+* Allow user to place an up or downvote on questions and answers, and upvote but not downvote on comments
 # Bonus Features
 * **Bonus**: Comment on Questions / Answers
 * **Bonus**: Question Categories
@@ -17,8 +17,6 @@
 * **Bonus**: Code Snippets in Answers
 * **Extra Bonus**: Create reputation algorithm to update reputation
 * **Extra Bonus**: Implement bounty system allowing user to offer reputation to highlight featured questions
-* **Extra Bonus**: Allow author to tag questions
-* **Extra Bonus**: Allow author to delete questions asked
 * **Extra Bonus**: Email responses to post
 * **Extra Bonus**: Advanced Search
 * **Extra Bonus**: Accept an answer
@@ -28,6 +26,7 @@
 * **Extra Bonus**: Reputation requirements. Allow users with 10 reputations to mark a question as protected.
 * **Extra Bonus**: Allow admin to delete questions with answers
 * **Extra Bonus**: Allow sorting answers by active, oldest, or votes
+* **Extra Bonus**: View editing history for an answer with the ability to compare inline, side-by-side, and side-by-side markdown
 * **Extra Bonus**: Chatrooms
 
 

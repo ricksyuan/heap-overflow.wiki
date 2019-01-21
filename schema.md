@@ -9,6 +9,7 @@
 | `email`           | string    | not null, indexed, unique |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
+| `photo_id`        | integer   |                           |
 | `reputation`      | integer   | not null                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
@@ -16,7 +17,6 @@
 + index on unique `email`
 + index on unique `username`
 + index on unique `session_token`
-  
 
 ## `questions`
 | column name          | data type | details                        |
@@ -140,3 +140,22 @@
 
 + `user_id` references `users`
 + index on `user_id`
+
+## `user_badges`
+| column name         | data type | details                        |
+|:--------------------|:---------:|:-------------------------------|
+| `id`                | integer   | not null, primary key          |
+| `user_id`           | integer   | not null, indexed, foreign key |
+| `badge_id`          | string    | not null, indexed, foreign key |
++ `user_id` references `users`
++ `badge_id` references `badges`
++ index on `user_id`
++ index on `badge_id`
+
+
+## `badges`
+| column name         | data type | details                        |
+|:--------------------|:---------:|:-------------------------------|
+| `id`                | integer   | not null, primary key          |
+| `title`             | string    | not null,                      |
+| `description`       | string    | not null,                      |

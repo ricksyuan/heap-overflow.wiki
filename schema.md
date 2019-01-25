@@ -137,16 +137,13 @@
 + index on `commenter_id`
 + `commentable` polymorphic association allows `comments` for `questions` and `answers`
 
-
 ## `badges`
 | column name         | data type | details                        |
 |:--------------------|:---------:|:-------------------------------|
 | `id`                | integer   | not null, primary key          |
-| `user_id`           | integer   | not null, indexed, foreign key |
-| `badge_type`        | string    | not null                       |
+| `title`             | string    | not null,                      |
+| `description`       | string    | not null,                      |
 
-+ `user_id` references `users`
-+ index on `user_id`
 
 ## `user_badges`
 | column name         | data type | details                        |
@@ -158,11 +155,3 @@
 + `badge_id` references `badges`
 + index on `user_id`
 + index on `badge_id`
-
-
-## `badges`
-| column name         | data type | details                        |
-|:--------------------|:---------:|:-------------------------------|
-| `id`                | integer   | not null, primary key          |
-| `title`             | string    | not null,                      |
-| `description`       | string    | not null,                      |

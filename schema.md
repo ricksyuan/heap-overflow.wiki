@@ -5,35 +5,42 @@
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, indexed, unique |
 | `email`           | string    | not null, indexed, unique |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
+| `display_name`    | string    | not null                  |
 | `photo_id`        | integer   |                           |
-| `reputation`      | integer   | not null                  |
+| `reputation`      | integer   | not null, default=0       |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
 + index on unique `email`
-+ index on unique `username`
++ index on unique `display_name`
+  - does not need to be null
+  - validations:
+    * Display Name must be at least 3 characters
+    * Display Name can only contain letters, digits, spaces, apostrophes or hyphens and must start with a letter or digit
 + index on unique `session_token`
++ user may not have a photo
 
 ## `questions`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `asker_id`           | integer   | not null, indexed              |
-| `updator_id`         | integer   | not null, indexed              |
+| `editor_id`          | integer   | not null, indexed              |
 | `views`              | integer   | not null                       |
-| `title`              | string    | not null                       |
-| `body`               | string    | not null                       |
+| `title`              | string    | not null, indexed              |
+| `body`               | string    | not null, indexed              |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 + `asker_id` references `users`
-+ `updator_id` references `users`
++ `editor_id` references `users`
 + index on `asker_id`
-+ index on `updator_id`
++ index on `editor_id`
++ index on `title`
++ index on `body`
 + belongs to `asker`
 + belongs to `updater`
 + has many `votes`
@@ -49,18 +56,18 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `answerer_id`     | integer   | not null, indexed, foreign key |
-| `updator_id`      | integer   | not null, indexed, foreign key |
+| `editor_id`       | integer   | not null, indexed, foreign key |
 | `question_id`     | integer   | not null, indexed, foreign key |
 | `accepted`        | boolean   | not null                       |
-| `body`            | integer   | not null                       |
+| `body`            | string    | not null                       |
 | `answered_at`     | datetime  | not null                       |
-| `updator_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
 + `answerer_id` references `users`
-+ `updator_id` references `users`
++ `editor_id` references `users`
 + `question_id` references `questions`
 + index on `answerer_id`
-+ index on `updator_id`
++ index on `editor_id`
 + index on `question_id`
 + belongs to `answerer`
 + belongs to `updater`

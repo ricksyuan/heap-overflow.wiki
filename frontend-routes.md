@@ -2,11 +2,13 @@
 Our components are organized as follows:
 + `Root`
   + `App`
+    + `Header`
     + `NavBar`
-    + (main component goes here)
+    + `Content`
+    + `SideBar`
     + `Footer`
 
-The following routes, defined in `App`, will render components between `NavBar` and `Footer`.
+The following routes, defined in `App`, will render components in `Content`.
 
 ### Questions
 + `/` top questions

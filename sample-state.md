@@ -43,26 +43,26 @@ State for page showing a question and associated answers, comments, tags, and vo
     users: {
       1: {
         id: 1,
-        username: "curiousgeorge"
+        displayName: "Curious George"
         email: "questionasker@example.com",
         reputation: 100                 
       },
       2: {
         id: 2,
-        username: "gandalf"
+        displayName: "gandalf"
         email: "foolishwizard@example.com",
         reputation: 3000                      
         
       },
       3: {
         id: 3,
-        username: "hal9000",
+        displayName: "hal9000",
         email: "justcallmehal@example.com,
         reputation: 1850        
       },
       4: {
         id: 3,
-        username: "codecranker",
+        displayName: "Code Cranker",
         email: "crankycode@example.com,
         reputation: 1850        
       },

@@ -49,7 +49,7 @@ State for page showing a question and associated answers, comments, tags, and vo
       },
       2: {
         id: 2,
-        displayName: "gandalf"
+        displayName: "Gandalf"
         email: "foolishwizard@example.com",
         reputation: 3000                      
         
@@ -63,7 +63,7 @@ State for page showing a question and associated answers, comments, tags, and vo
       4: {
         id: 3,
         displayName: "Code Cranker",
-        email: "crankycode@example.com,
+        email: "crankycoder@example.com,
         reputation: 1850        
       },
     },

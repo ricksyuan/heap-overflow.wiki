@@ -50,3 +50,23 @@ https://stackoverflow.com/questions/23090136/how-can-i-make-my-flexbox-layout-ta
 https://stackoverflow.com/questions/11757537/css-image-size-how-to-fill-not-stretch
 
 https://stackoverflow.com/questions/11556493/second-line-in-li-starts-under-the-bullet-after-css-reset
+
+https://stackoverflow.com/questions/9529300/can-i-change-the-fill-color-of-an-svg-path-with-css
+
+https://meta.stackexchange.com/questions/47991/how-is-gravatar-set-on-stack-overflow
+
+https://stackoverflow.com/questions/23336359/make-a-buttons-active-state-show-my-search-box
+
+https://stackoverflow.com/questions/16191820/rake-dbmigrate-how-do-i-undo-all-migrations-and-redo-them
+
+https://stackoverflow.com/questions/1552340/how-to-list-only-the-file-names-that-changed-between-two-commits
+
+# Seeds
+https://stackoverflow.com/questions/4700998/explain-stack-overflow-and-heap-overflow-in-programming-with-example
+
+# FAMOUS REAL QUESTIONS
+
+https://stackoverflow.com/questions/1732348/regex-match-open-tags-except-xhtml-self-contained-tags
++ See first answer
++ Can't parse HTML with Reg Ex!
+
